@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Vega</title>
+  <meta name="description" content="Sales Operations & Compensation Analyst. Automation, Power BI, Python, AI — Align Technology." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* DECUS BRAND TOKENS
+       Carbón Profundo  #0F1419
+       Azul Pizarra     #4A5A66
+       Verde Salvia     #8FA89B
+       Marfil Cálido    #F6F4F1  */
+    :root {
+      --bg:    #0F1419;
+      --bg2:   #121d25;
+      --bg3:   #172431;
+      --bg4:   #1d2e3c;
+      --bdr:   #1e2f3e;
+      --bdr2:  #28404f;
+      --bdr3:  #334e5f;
+      --white: #F6F4F1;
+      --text:  #9eb0aa;
+      --muted: #4A5A66;
+      --dim:   #2c3f4d;
+      --sage:  #8FA89B;
+      --sage2: #6b8a7a;
+      --sglow: rgba(143,168,155,.07);
+      --D:     'Sora', sans-serif;
+      --B:     'Inter', sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--B);font-weight:300;line-height:1.65;overflow-x:hidden;cursor:none}
+    ::selection{background:var(--sage);color:var(--bg)}
+    a{color:inherit;text-decoration:none}
+
+    /* GRAIN */
+    body::after{content:'';position:fixed;inset:0;z-index:500;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:256px}
+
+    /* CURSOR */
+    #cur{position:fixed;width:9px;height:9px;background:var(--sage);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s;mix-blend-mode:difference}
+    #curR{position:fixed;width:34px;height:34px;border:1px solid rgba(143,168,155,.28);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
+    body.ch #cur{width:18px;height:18px}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:400;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 5rem;border-bottom:1px solid transparent;transition:background .35s,border-color .35s,backdrop-filter .35s}
+    nav.stuck{background:rgba(15,20,25,.92);backdrop-filter:blur(16px);border-color:var(--bdr)}
+    .nlogo{display:flex;align-items:center;gap:.65rem;cursor:none}
+    .nwm{font-family:var(--D);font-weight:700;font-size:1.1rem;letter-spacing:.06em;color:var(--white)}
+    .nwm em{font-style:normal;color:var(--sage)}
+    .nlinks{display:flex;gap:2.2rem;list-style:none}
+    .nlinks a{font-family:var(--D);font-size:.62rem;font-weight:500;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;transition:color .2s;cursor:none}
+    .nlinks a:hover{color:var(--sage)}
+    .ncta{font-family:var(--D);font-size:.62rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:.55rem 1.3rem;border:1px solid var(--bdr2);color:var(--muted);border-radius:3px;transition:all .2s;cursor:none}
+    .ncta:hover{border-color:var(--sage);color:var(--sage)}
+
+    /* HERO */
+    #hero{min-height:100vh;display:flex;align-items:center;padding:9rem 5rem 5rem;position:relative;overflow:hidden}
+    .hgrid{position:absolute;inset:0;z-index:0;background-image:linear-gradient(var(--bdr) 1px,transparent 1px),linear-gradient(90deg,var(--bdr) 1px,transparent 1px);background-size:68px 68px;mask-image:radial-gradient(ellipse 78% 62% at 50% 50%,#000 15%,transparent 100%);opacity:.5}
+    .hglow{position:absolute;width:750px;height:750px;background:radial-gradient(circle,var(--sglow) 0%,transparent 68%);top:-200px;right:-180px;pointer-events:none;animation:gp 9s ease-in-out infinite}
+    @keyframes gp{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
+    .hc{position:relative;z-index:1;max-width:900px}
+    .hk{font-family:var(--D);font-size:.62rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin-bottom:1.6rem;opacity:0;animation:fu .8s .1s forwards;display:flex;align-items:center;gap:.75rem}
+    .hk::before{content:'';display:inline-block;width:24px;height:1px;background:var(--sage);flex-shrink:0}
+    .hn{font-family:var(--D);font-size:clamp(3.8rem,9vw,7.8rem);font-weight:800;line-height:.92;color:var(--white);letter-spacing:-.025em;margin-bottom:.2em;opacity:0;animation:fu .8s .25s forwards}
+    .hn .sg{color:var(--sage)}
+    .hsub{font-family:var(--D);font-size:clamp(1rem,2.5vw,1.45rem);font-weight:300;color:var(--muted);margin-bottom:1.2rem;letter-spacing:.04em;opacity:0;animation:fu .8s .4s forwards}
+    .htag{font-family:var(--D);font-size:.7rem;font-weight:400;letter-spacing:.04em;color:var(--sage);margin-bottom:1.8rem;font-style:italic;opacity:0;animation:fu .8s .5s forwards}
+    .hd{max-width:530px;font-size:1rem;line-height:1.82;color:var(--text);margin-bottom:2.75rem;opacity:0;animation:fu .8s .58s forwards}
+    .hd strong{color:var(--white);font-weight:500}
+    .hbtns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fu .8s .72s forwards}
+    .btn{font-family:var(--D);font-size:.63rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:.9rem 2rem;border-radius:3px;transition:all .22s;cursor:none;display:inline-flex;align-items:center;gap:.5rem}
+    .bsg{background:var(--sage);color:var(--bg)}
+    .bsg:hover{background:#a5bfb2;transform:translateY(-2px)}
+    .bgh{border:1px solid var(--bdr2);color:var(--muted)}
+    .bgh:hover{border-color:var(--sage);color:var(--sage);transform:translateY(-2px)}
+    .hstats{position:absolute;right:5rem;bottom:4.5rem;display:flex;flex-direction:column;gap:2rem;opacity:0;animation:fl .8s .88s forwards}
+    .hs{text-align:right}
+    .hsn{font-family:var(--D);font-size:2.4rem;font-weight:700;color:var(--white);display:block;line-height:1}
+    .hsl{font-family:var(--D);font-size:.58rem;font-weight:500;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+
+    /* SECTIONS */
+    section{padding:7rem 5rem;position:relative;z-index:1}
+    .sh{display:flex;align-items:baseline;gap:1.5rem;margin-bottom:4rem}
+    .sn{font-family:var(--D);font-size:.58rem;font-weight:600;letter-spacing:.14em;color:var(--sage)}
+    .st{font-family:var(--D);font-size:clamp(1.9rem,4vw,2.9rem);font-weight:700;color:var(--white);letter-spacing:-.02em}
+    .sl{flex:1;height:1px;background:var(--bdr);margin-bottom:.4rem}
+
+    /* ABOUT */
+    #about{background:var(--bg)}
+    .agrid{display:grid;grid-template-columns:1.1fr .95fr;gap:5rem;align-items:start}
+    .at p{font-size:1rem;line-height:1.85;color:var(--text);margin-bottom:1.2rem}
+    .at strong{color:var(--white);font-weight:500}
+    .apull{font-family:var(--D);font-size:1.2rem;font-weight:600;color:var(--white);border-left:2px solid var(--sage);padding-left:1.4rem;margin:2.2rem 0;line-height:1.5}
+    .facts{display:flex;flex-direction:column}
+    .fact{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid var(--bdr)}
+    .fact:first-child{border-top:1px solid var(--bdr)}
+    .fk{font-family:var(--D);font-size:.58rem;font-weight:500;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+    .fv{font-family:var(--D);font-size:.86rem;font-weight:500;color:var(--white);text-align:right}
+
+    /* SKILLS */
+    #skills{background:var(--bg2);border-top:1px solid var(--bdr)}
+    .sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5px;background:var(--bdr);border:1px solid var(--bdr)}
+    .sg2{background:var(--bg2);padding:1.85rem 2rem;transition:background .2s}
+    .sg2:hover{background:var(--bg3)}
+    .sglbl{font-family:var(--D);font-size:.57rem;font-weight:600;letter-spacing:.16em;color:var(--sage);text-transform:uppercase;margin-bottom:1.1rem;display:flex;align-items:center;gap:.5rem}
+    .sglbl::before{content:'';width:5px;height:5px;background:var(--sage);border-radius:50%;flex-shrink:0}
+    .tags{display:flex;flex-wrap:wrap;gap:.4rem}
+    .tag{font-family:var(--D);font-size:.6rem;font-weight:400;padding:.28rem .65rem;border:1px solid var(--bdr2);color:var(--text);border-radius:3px;transition:border-color .2s,color .2s}
+    .tag:hover{border-color:var(--sage);color:var(--sage)}
+    .tag.s{border-color:var(--sage2);color:var(--sage)}
+
+    /* FEATURED */
+    #featured{background:var(--bg);border-top:1px solid var(--bdr)}
+    .tlbl{font-family:var(--D);font-size:.58rem;font-weight:600;letter-spacing:.18em;color:var(--sage);text-transform:uppercase;margin-bottom:2.5rem;display:flex;align-items:center;gap:.75rem}
+    .tlbl::after{content:'';flex:1;height:1px;background:var(--bdr)}
+    .fpg{display:grid;gap:1px;background:var(--bdr);border:1px solid var(--bdr)}
+    .fpc{background:var(--bg);padding:2.75rem 3.25rem;border-left:3px solid transparent;transition:background .25s,border-left-color .25s;cursor:none}
+    .fpc:hover{background:var(--bg3);border-left-color:var(--muted)}
+    .fpc.open{background:var(--bg3);border-left-color:var(--sage)}
+    .fpt{display:flex;align-items:flex-start;justify-content:space-between;gap:2rem}
+    .fpm{display:flex;align-items:center;gap:.75rem;margin-bottom:.9rem}
+    .fpi{font-family:var(--D);font-size:.57rem;font-weight:500;color:var(--muted);letter-spacing:.1em}
+    .cats{display:flex;gap:.4rem;flex-wrap:wrap}
+    .ctag{font-family:var(--D);font-size:.56rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .55rem;border:1px solid var(--bdr2);color:var(--muted);border-radius:3px}
+    .ctag.s{border-color:var(--sage2);color:var(--sage)}
+    .fptl{font-family:var(--D);font-size:1.3rem;font-weight:700;color:var(--white);letter-spacing:-.01em;margin-bottom:.6rem}
+    .fpd{font-size:.95rem;color:var(--text);line-height:1.78;max-width:640px}
+    .fptg{font-family:var(--D);font-size:.6rem;font-weight:600;letter-spacing:.1em;color:var(--muted);cursor:none;flex-shrink:0;transition:color .2s;margin-top:.3rem;user-select:none}
+    .fpc.open .fptg{color:var(--sage)}
+    .fpx{max-height:0;overflow:hidden;opacity:0;margin-top:0;transition:max-height .5s cubic-bezier(.4,0,.2,1),opacity .4s ease,margin .4s ease}
+    .fpc.open .fpx{max-height:980px;opacity:1;margin-top:2.2rem}
+    .fxi{padding-top:2rem;border-top:1px solid var(--bdr);display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+    .fbt{font-family:var(--D);font-size:.56rem;font-weight:600;letter-spacing:.16em;color:var(--sage);text-transform:uppercase;margin-bottom:.65rem}
+    .fbx{font-size:.9rem;line-height:1.78;color:var(--text)}
+    .fbx strong{color:var(--white);font-weight:500}
+    .fbx code{font-size:.8rem;background:var(--bg4);padding:.15rem .45rem;border-radius:3px;color:var(--sage);border:1px solid var(--bdr2)}
+    .fpstk{display:flex;flex-wrap:wrap;gap:.4rem}
+    .imp{grid-column:1/-1;background:var(--sglow);border:1px solid rgba(143,168,155,.16);border-radius:4px;padding:1.2rem 1.6rem;display:flex;align-items:flex-start;gap:1rem}
+    .impa{color:var(--sage);font-size:1rem;flex-shrink:0;margin-top:.15rem}
+    .impt{font-family:var(--D);font-size:.73rem;font-weight:400;color:var(--text);line-height:1.65}
+    .impt strong{color:var(--sage);font-weight:600}
+
+    /* ALL PROJECTS */
+    #projects{background:var(--bg2);border-top:1px solid var(--bdr)}
+    .fbar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:3rem}
+    .fb2{font-family:var(--D);font-size:.58rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1.15rem;border:1px solid var(--bdr2);color:var(--muted);border-radius:3px;cursor:none;transition:all .2s;background:transparent}
+    .fb2:hover,.fb2.act{border-color:var(--sage);color:var(--sage);background:var(--sglow)}
+    .apg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bdr);border:1px solid var(--bdr)}
+    .apc{background:var(--bg2);padding:1.75rem 2rem;transition:background .2s;cursor:none;border-top:2px solid transparent}
+    .apc:hover{background:var(--bg3);border-top-color:var(--sage)}
+    .apt{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem}
+    .apid{font-family:var(--D);font-size:.57rem;font-weight:400;color:var(--dim)}
+    .aptier{font-family:var(--D);font-size:.54rem;font-weight:600;letter-spacing:.1em;padding:.15rem .5rem;border-radius:3px}
+    .t1{background:var(--sglow);color:var(--sage);border:1px solid var(--sage2)}
+    .t2{color:var(--muted);border:1px solid var(--bdr2);background:var(--bg4)}
+    .t3{color:var(--dim);border:1px solid var(--bdr)}
+    .aptl{font-family:var(--D);font-size:.96rem;font-weight:700;color:var(--white);margin-bottom:.4rem;line-height:1.35}
+    .apsu{font-size:.82rem;color:var(--muted);line-height:1.62;margin-bottom:.85rem}
+    .apst{display:flex;flex-wrap:wrap;gap:.35rem}
+    .stk{font-family:var(--D);font-size:.57rem;font-weight:400;padding:.2rem .5rem;border:1px solid var(--bdr);color:var(--muted);border-radius:3px}
+
+    /* CONTACT */
+    #contact{background:var(--bg);border-top:1px solid var(--bdr)}
+    .ctw{max-width:680px}
+    .cti{font-size:1rem;line-height:1.85;color:var(--text);margin-bottom:3rem}
+    .cll{display:flex;flex-direction:column}
+    .cl{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0;border-bottom:1px solid var(--bdr);text-decoration:none;transition:padding-left .2s;cursor:none}
+    .cl:first-child{border-top:1px solid var(--bdr)}
+    .cl:hover{padding-left:.6rem}
+    .cl:hover .cln,.cl:hover .cla{color:var(--sage)}
+    .clleft{display:flex;flex-direction:column;gap:.1rem}
+    .clp{font-family:var(--D);font-size:.57rem;font-weight:500;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+    .cln{font-family:var(--D);font-size:1rem;font-weight:600;color:var(--white);transition:color .2s}
+    .cla{font-size:1rem;color:var(--muted);transition:color .2s}
+
+    /* FOOTER */
+    footer{border-top:1px solid var(--bdr);padding:2rem 5rem;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+    .ftag{font-family:var(--D);font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--sage)}
+    .fcp{font-family:var(--D);font-size:.58rem;font-weight:400;color:var(--muted);letter-spacing:.1em}
+
+    /* ANIMS */
+    @keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fl{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+    .r{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+    .r.v{opacity:1;transform:translateY(0)}
+
+    /* RESPONSIVE */
+    @media(max-width:1100px){.sgrid{grid-template-columns:repeat(2,1fr)}.apg{grid-template-columns:repeat(2,1fr)}.fxi{grid-template-columns:1fr}}
+    @media(max-width:820px){nav{padding:1.2rem 2rem}.nlinks,.ncta{display:none}section{padding:5rem 2rem}#hero{padding:7.5rem 2rem 4rem}.hstats{display:none}.agrid{grid-template-columns:1fr;gap:3rem}.sgrid{grid-template-columns:1fr}.apg{grid-template-columns:1fr}.fpt{flex-direction:column;gap:1rem}.fpc{padding:2rem 1.75rem}footer{flex-direction:column;gap:.5rem;text-align:center;padding:1.5rem 2rem}}
+  </style>
+</head>
+<body>
+  <div id="cur"></div><div id="curR"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#hero" class="nlogo">
+      <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 6L6 34L20 34C30 34 36 28 36 20C36 12 30 6 20 6Z" fill="#F6F4F1" fill-opacity=".05" stroke="#4A5A66" stroke-width="1.5"/>
+        <path d="M15 20L22 13.5L24.5 20L22 26.5Z" fill="#8FA89B"/>
+        <path d="M22 13.5L29 20L22 26.5L24.5 20Z" fill="#8FA89B" fill-opacity=".4"/>
+      </svg>
+    </a>
+    <ul class="nlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Stack</a></li>
+      <li><a href="#featured">Featured</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="mailto:dvega@decus-studio.com" class="ncta">Get In Touch</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hgrid"></div><div class="hglow"></div>
+    <div class="hc">
+      <p class="hk">Sales Operations & Compensation — Align Technology</p>
+      <h1 class="hn">Daniel<br>Vega <span class="sg">Soto</span></h1>
+      <p class="hsub">Automation · Analytics · Governed AI</p>
+      <p class="hd">I build <strong>practical automation, analytics and governed AI solutions</strong> that reduce manual work, improve compensation data quality, and give business teams faster access to reliable operational insights.</p>
+      <div class="hbtns">
+        <a href="#featured" class="btn bsg">Featured Projects</a>
+        <a href="#projects" class="btn bgh">View All 18</a>
+        <a href="Daniel_Vega_CV.pdf" target="_blank" class="btn bgh" style="gap:.5rem;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download CV
+        </a>
+      </div>
+    </div>
+    <div class="hstats">
+      <div class="hs"><span class="hsn">18</span><span class="hsl">Projects</span></div>
+      <div class="hs"><span class="hsn">5+</span><span class="hsl">Years</span></div>
+      <div class="hs"><span class="hsn">CR</span><span class="hsl">Costa Rica</span></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sh r"><span class="sn">01</span><h2 class="st">About</h2><div class="sl"></div></div>
+    <div class="agrid">
+      <div class="at r">
+        <p>I'm a <strong>Sales Operations & Compensation Analyst (Level 5)</strong> at Align Technology, with a background that spans Biomedical Engineering, Business Administration and a Global MBA completed in 2025.</p>
+        <p>Over the past few years I've built <strong>end-to-end solutions</strong> for compensation operations: Python scripts that generate compensation documents at scale, governed AI agents that handle intake and routing inside Teams and Salesforce, Power BI embedded tools for live writeback, and SQL validation jobs that act as data quality gates before payouts run.</p>
+        <div class="apull">"I don't just report on operations.<br>I build the systems that make operations work."</div>
+        <p>Before Align I worked as an <strong>Azure Cloud Support Engineer</strong> at Tek Experts (Microsoft) and as a Sales & Marketing Specialist at Medsys, where I designed CRM operating models and built the company's first virtual lead-capture chatbot.</p>
+      </div>
+      <div class="facts r">
+        <div class="fact"><span class="fk">Current Role</span><span class="fv">Sales Ops & Comp Analyst L5</span></div>
+        <div class="fact"><span class="fk">Company</span><span class="fv">Align Technology</span></div>
+        <div class="fact"><span class="fk">Location</span><span class="fv">Cartago, Costa Rica</span></div>
+        <div class="fact"><span class="fk">Education</span><span class="fv">Global MBA · Biomedical Eng</span></div>
+        <div class="fact"><span class="fk">Certifications</span><span class="fv">Lean Six Sigma GB · Google Data Analytics</span></div>
+        <div class="fact"><span class="fk">Languages</span><span class="fv">Spanish (Native) · English (B2)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sh r"><span class="sn">02</span><h2 class="st">Technical Stack</h2><div class="sl"></div></div>
+    <div class="sgrid r">
+      <div class="sg2"><div class="sglbl">Analytics & BI</div><div class="tags"><span class="tag s">Power BI</span><span class="tag s">DAX</span><span class="tag">Power Query</span><span class="tag">SQL</span><span class="tag">Starburst</span><span class="tag">Data Modeling</span><span class="tag">DirectQuery</span><span class="tag">KPI Design</span></div></div>
+      <div class="sg2"><div class="sglbl">Python & Data</div><div class="tags"><span class="tag s">Python</span><span class="tag s">Pandas</span><span class="tag">python-docx</span><span class="tag">NumPy</span><span class="tag">MSAL</span><span class="tag">Requests</span><span class="tag">openpyxl</span><span class="tag">Jupyter</span></div></div>
+      <div class="sg2"><div class="sglbl">Power Platform</div><div class="tags"><span class="tag s">Power Automate</span><span class="tag s">Power Apps</span><span class="tag">Power Fx</span><span class="tag">SharePoint</span><span class="tag">Graph API</span><span class="tag">Teams</span></div></div>
+      <div class="sg2"><div class="sglbl">AI & Copilot</div><div class="tags"><span class="tag s">Copilot Studio</span><span class="tag s">Azure OpenAI</span><span class="tag">Prompt Engineering</span><span class="tag">AI Guardrails</span><span class="tag">Knowledge Base</span><span class="tag">RAG Patterns</span></div></div>
+      <div class="sg2"><div class="sglbl">CRM & Enterprise</div><div class="tags"><span class="tag s">Salesforce</span><span class="tag">Email-to-Case</span><span class="tag">Case Routing</span><span class="tag">NICE</span><span class="tag">Javelin</span><span class="tag">Dynamics</span></div></div>
+      <div class="sg2"><div class="sglbl">Cloud & APIs</div><div class="tags"><span class="tag s">Azure Functions</span><span class="tag">REST APIs</span><span class="tag">OAuth2</span><span class="tag">Git</span><span class="tag">VS Code</span><span class="tag">Linux</span></div></div>
+      <div class="sg2"><div class="sglbl">Compensation Ops</div><div class="tags"><span class="tag s">SIP Design</span><span class="tag s">Payout Curves</span><span class="tag">Quota Management</span><span class="tag">Attainment Calc</span><span class="tag">Incentive Validation</span><span class="tag">UAT</span></div></div>
+      <div class="sg2"><div class="sglbl">Process & Delivery</div><div class="tags"><span class="tag">Lean Six Sigma GB</span><span class="tag">Change Mgmt</span><span class="tag">Requirements</span><span class="tag">Stakeholder Mgmt</span><span class="tag">Executive Reporting</span></div></div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section id="featured">
+    <div class="sh r"><span class="sn">03</span><h2 class="st">Featured Projects</h2><div class="sl"></div></div>
+    <div class="tlbl r">Tier 1 — Full Case Studies · Click any card to expand</div>
+    <div class="fpg r">
+
+      <!-- 001 -->
+      <div class="fpc" onclick="xp(this)">
+        <div class="fpt">
+          <div><div class="fpm"><span class="fpi">001</span><div class="cats"><span class="ctag s">AI / Copilot</span><span class="ctag">Salesforce</span><span class="ctag">Power Platform</span></div></div>
+            <h3 class="fptl">SONA AI Agent — NA Compensation Intake & Disputes</h3>
+            <p class="fpd">Governed AI agent for the North America compensation team. Handles intake classification, internal research, case note generation and routing — grounded in approved data sources with audit-ready guardrails.</p>
+          </div><span class="fptg">[+] Expand</span>
+        </div>
+        <div class="fpx"><div class="fxi">
+          <div><p class="fbt">Business Problem</p><p class="fbx">Analysts spent significant time triaging compensation requests — reading emails, cross-referencing payout data across multiple systems and drafting internal notes before beginning to resolve disputes. No systematic classification or pre-analysis existed.</p></div>
+          <div><p class="fbt">Solution Built</p><p class="fbx">Designed and architected SONA: a governed AI agent that classifies incoming requests by type (dispute, quota, crediting, policy), selects the correct approved data source, retrieves relevant context and generates structured internal case notes — reducing analyst prep work per case.</p></div>
+          <div><p class="fbt">Technical Architecture</p><p class="fbx"><strong>Copilot Studio</strong> (orchestration) → <strong>Azure OpenAI</strong> (NLU + generation) → <strong>SharePoint KB</strong> (approved policy docs) → <strong>Starburst SQL</strong> (compensation data) → <strong>Salesforce</strong> (case creation) → surfaced in <strong>Microsoft Teams</strong>.</p></div>
+          <div><p class="fbt">Governance Design</p><p class="fbx">Every response grounded in approved sources only. No invented payout amounts, policy rules or case owners. Missing identifiers trigger clarification. No supported source routes to human review. Source attribution in every note.</p></div>
+          <div><p class="fbt">Stack</p><div class="fpstk"><span class="tag s">Copilot Studio</span><span class="tag s">Azure OpenAI</span><span class="tag">Salesforce</span><span class="tag">SharePoint KB</span><span class="tag">Starburst</span><span class="tag">Teams</span><span class="tag">Python</span><span class="tag">Power Automate</span></div></div>
+          <div><p class="fbt">Key Features</p><p class="fbx">Request classification by category · Governed source routing · Structured case note generation · AI guardrails (no hallucinated data) · Salesforce case creation · Teams-native interface · Escalation to human review</p></div>
+          <div class="imp"><span class="impa">→</span><p class="impt"><strong>Business Impact:</strong> Reduced analyst time on pre-analysis and case note drafting per incoming request. Improved consistency of internal documentation. Established a governed AI pattern reusable for future compensation workflows with full audit trail.</p></div>
+        </div></div>
+      </div>
+
+      <!-- 002 -->
+      <div class="fpc" onclick="xp(this)">
+        <div class="fpt">
+          <div><div class="fpm"><span class="fpi">002</span><div class="cats"><span class="ctag s">Power BI</span><span class="ctag">Power Apps</span><span class="ctag">Python</span></div></div>
+            <h3 class="fptl">Quota Refinement Tool — Power BI + Power Apps Writeback</h3>
+            <p class="fpd">Interactive tool embedded inside Power BI for submitting quota adjustments from a live dashboard. SharePoint writeback + Starburst DirectQuery drives real-time DAX recalculation on every submission.</p>
+          </div><span class="fptg">[+] Expand</span>
+        </div>
+        <div class="fpx"><div class="fxi">
+          <div><p class="fbt">Business Problem</p><p class="fbx">Quota refinement inputs were collected through email threads and disconnected spreadsheets. No audit trail. Analysts couldn't see the real-time impact of adjustments on quota or attainment figures without manual recalculation.</p></div>
+          <div><p class="fbt">Solution Built</p><p class="fbx">A Power Apps form embedded directly inside a Power BI report. Users submit adjustments from the same interface they use to analyze data. Inputs persist to a governed SharePoint list, feeding back into the DirectQuery model for live DAX recalculation.</p></div>
+          <div><p class="fbt">DAX Logic</p><p class="fbx"><code>Updated Quota = [Original Quota] + COALESCE(SUM(Refinement[InputValue]), 0)</code><br><br>QoQ change uses safe division for zero-base periods. Attainment % recalculates against updated quota in real time across all visuals.</p></div>
+          <div><p class="fbt">Power Fx Upsert Pattern</p><p class="fbx">Checks for existing record on (TerritoryID + QuotaType). If exists → updates. If not → creates new. User email and timestamp stamped automatically. Reset pattern for correction workflows.</p></div>
+          <div><p class="fbt">Stack</p><div class="fpstk"><span class="tag s">Power BI</span><span class="tag s">Power Apps</span><span class="tag s">DAX</span><span class="tag">SharePoint</span><span class="tag">Starburst</span><span class="tag">DirectQuery</span><span class="tag">Python</span><span class="tag">Power Fx</span></div></div>
+          <div><p class="fbt">Key Features</p><p class="fbx">Upsert logic (create or update) · User-stamped submissions · Reset/delete for corrections · Live DAX recalculation · Python validation sync job · Reusable writeback pattern</p></div>
+          <div class="imp"><span class="impa">→</span><p class="impt"><strong>Business Impact:</strong> Replaced disconnected email-based input collection with a governed, traceable system inside the analytics tool teams already use. Adjustments are auditable with full user and timestamp trail. Impact visible in real time without switching context.</p></div>
+        </div></div>
+      </div>
+
+      <!-- 003 -->
+      <div class="fpc" onclick="xp(this)">
+        <div class="fpt">
+          <div><div class="fpm"><span class="fpi">003</span><div class="cats"><span class="ctag s">Python Automation</span><span class="ctag">Word / Excel</span></div></div>
+            <h3 class="fptl">SIP Docs 2026 — Automated Compensation Document Generation</h3>
+            <p class="fpd">Python pipeline that generates Sales Incentive Plan documents at scale. Reads role, country, OTI and payout curve data from a master workbook, assembles modular Word templates, inserts dynamic payout tables and outputs print-ready .docx files per role.</p>
+          </div><span class="fptg">[+] Expand</span>
+        </div>
+        <div class="fpx"><div class="fxi">
+          <div><p class="fbt">Business Problem</p><p class="fbx">Producing SIP documents for a multi-role, multi-country plan required assembling content from multiple sources, inserting payout tables manually and applying role-specific formatting — time-consuming, inconsistent and error-prone.</p></div>
+          <div><p class="fbt">Solution Built</p><p class="fbx">Python pipeline reads a master Excel workbook (Summary + Payout Curves), iterates every role-country combination, assembles cover + custom section + T&C + component Word templates, replaces placeholders at run level, inserts dynamic payout tables and saves a final .docx per role.</p></div>
+          <div><p class="fbt">Key Technical Logic</p><p class="fbx">Curve key: <code>role_bucket + " - " + component_name</code> · Column normalization: strip/lower/replace on ingest · Run-level placeholder replacement (preserves Word formatting) · President's Club: <code>Σ(attainment × weight)</code> · Quarter-changes variant via config flag</p></div>
+          <div><p class="fbt">Stack</p><div class="fpstk"><span class="tag s">Python</span><span class="tag s">python-docx</span><span class="tag s">Pandas</span><span class="tag">openpyxl</span><span class="tag">SharePoint</span><span class="tag">Word Templates</span></div></div>
+          <div><p class="fbt">Key Features</p><p class="fbx">Batch generation for all roles and countries · Modular document assembly · Formatting-safe placeholder replacement · Dynamic payout table insertion · President's Club weighted attainment · Quarter-changes variant via config flag</p></div>
+          <div><p class="fbt">Impact</p><p class="fbx">Reduced document generation from a multi-hour manual process to a single script run. Eliminated manual copy-paste errors in payout tables and OTI figures. Allows regeneration with updated data at any point with zero additional effort.</p></div>
+          <div class="imp"><span class="impa">→</span><p class="impt"><strong>Business Impact:</strong> Reduced a multi-hour manual document production process to a single script run. Eliminated formatting inconsistencies and copy-paste errors. Team can regenerate all documents at any point in the cycle with updated data and zero additional effort.</p></div>
+        </div></div>
+      </div>
+
+      <!-- 004 -->
+      <div class="fpc" onclick="xp(this)">
+        <div class="fpt">
+          <div><div class="fpm"><span class="fpi">004</span><div class="cats"><span class="ctag s">Data Validation</span><span class="ctag">SQL</span><span class="ctag">Python</span></div></div>
+            <h3 class="fptl">Adjustments Mismatch Detection Job</h3>
+            <p class="fpd">Automated validation comparing manual compensation adjustments against downstream actuals — flagging records that are missing, incorrectly credited or mismatched before they cause payout errors.</p>
+          </div><span class="fptg">[+] Expand</span>
+        </div>
+        <div class="fpx"><div class="fxi">
+          <div><p class="fbt">Business Problem</p><p class="fbx">Manual adjustments entered in compensation systems don't always propagate correctly to downstream attainment actuals. Without a systematic check, discrepancies could go undetected until the payout cycle was complete — requiring costly corrections after the fact.</p></div>
+          <div><p class="fbt">Solution Built</p><p class="fbx">SQL mismatch detection query using CTEs to compare every manual adjustment against reflected actuals, classifying each as <strong>Matched</strong>, <strong>Missing In Actuals</strong> or <strong>Credit Mismatch</strong>. Python layer runs Pandas merge, applies vectorized status logic and exports a timestamped exception report.</p></div>
+          <div><p class="fbt">SQL Pattern</p><p class="fbx">Left join: manual adjustments → actuals on <code>(order_id, territory_id, quota_type)</code>. CASE logic: NULL = Missing · delta ≠ 0 = Credit Mismatch · else Matched. CTE structure separates source prep from comparison for full auditability.</p></div>
+          <div><p class="fbt">Stack</p><div class="fpstk"><span class="tag s">SQL</span><span class="tag s">Python</span><span class="tag s">Pandas</span><span class="tag">Starburst</span><span class="tag">Excel Report</span><span class="tag">DBeaver</span></div></div>
+          <div><p class="fbt">Key Features</p><p class="fbx">Three-way classification · Multi-key join · CTE-based SQL · Python exception report · Designed as pre-payout data quality gate · Reproducible per cycle</p></div>
+          <div class="imp"><span class="impa">→</span><p class="impt"><strong>Business Impact:</strong> Provides a repeatable pre-payout data quality check that catches discrepancies before they reach the payout stage. Reduces risk of incorrect compensation payments and manual effort required to identify and correct post-payout issues.</p></div>
+        </div></div>
+      </div>
+
+      <!-- 005 -->
+      <div class="fpc" onclick="xp(this)">
+        <div class="fpt">
+          <div><div class="fpm"><span class="fpi">005</span><div class="cats"><span class="ctag s">Power BI</span><span class="ctag">Operational Reporting</span></div></div>
+            <h3 class="fptl">Compensation Ticket Tracker Dashboard</h3>
+            <p class="fpd">Power BI operational dashboard for tracking compensation disputes and tickets — open cases, resolution time, aging and case mix in real time. Replaced manual status consolidation with a governed, always-current source of truth.</p>
+          </div><span class="fptg">[+] Expand</span>
+        </div>
+        <div class="fpx"><div class="fxi">
+          <div><p class="fbt">Business Problem</p><p class="fbx">Compensation ticket status was tracked through emails and spreadsheets. Leadership lacked a consistent view of open cases, case aging or team throughput. Status updates required manual consolidation before every team meeting.</p></div>
+          <div><p class="fbt">Solution Built</p><p class="fbx">Power BI dashboard connected to compensation case data, featuring open/closed KPIs, aging metrics, case type breakdowns and analyst workload views. All aggregation in DAX measures to keep the model clean and fully sliceable.</p></div>
+          <div><p class="fbt">DAX Measures</p><p class="fbx"><code>Open Tickets = CALCULATE([Ticket Count], Status &lt;&gt; "Closed")</code><br><code>Ticket Age = DATEDIFF(MIN([Created Date]), TODAY(), DAY)</code><br>Closed rate, avg resolution time, case mix — all filter-context aware.</p></div>
+          <div><p class="fbt">Stack</p><div class="fpstk"><span class="tag s">Power BI</span><span class="tag s">DAX</span><span class="tag">Power Query</span><span class="tag">Data Modeling</span><span class="tag">Salesforce Data</span></div></div>
+          <div><p class="fbt">Key Features</p><p class="fbx">Open vs closed KPIs · Aging analysis by status · Case type and priority breakdown · Analyst workload view · Validated slicer interactions · Relationship-aware filter context</p></div>
+          <div class="imp"><span class="impa">→</span><p class="impt"><strong>Business Impact:</strong> Gave the team a live operational view replacing manual status consolidation. Leadership reviews ticket health before every meeting without analyst prep time. Case aging visibility enables earlier intervention on stalled disputes.</p></div>
+        </div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ALL PROJECTS -->
+  <section id="projects">
+    <div class="sh r"><span class="sn">04</span><h2 class="st">All Projects</h2><div class="sl"></div></div>
+    <div class="fbar r">
+      <button class="fb2 act" data-f="all">All (18)</button>
+      <button class="fb2" data-f="ai">AI / Copilot</button>
+      <button class="fb2" data-f="bi">Power BI</button>
+      <button class="fb2" data-f="py">Python</button>
+      <button class="fb2" data-f="pp">Power Platform</button>
+      <button class="fb2" data-f="sf">Salesforce</button>
+      <button class="fb2" data-f="dv">Data Validation</button>
+    </div>
+    <div class="apg r">
+      <div class="apc" data-c="ai sf pp"><div class="apt"><span class="apid">001</span><span class="aptier t1">Tier 1</span></div><h4 class="aptl">SONA AI Agent — NA Compensation Intake</h4><p class="apsu">Governed AI agent for intake classification, internal research and case note generation in Microsoft Teams.</p><div class="apst"><span class="stk">Copilot Studio</span><span class="stk">Azure OpenAI</span><span class="stk">Salesforce</span><span class="stk">SharePoint</span><span class="stk">Teams</span></div></div>
+      <div class="apc" data-c="ai pp"><div class="apt"><span class="apid">002</span><span class="aptier t3">Tier 3</span></div><h4 class="aptl">SONA Assistant Mode — Internal Research Buddy</h4><p class="apsu">Teams assistant letting analysts run approved compensation query presets using natural language prompts.</p><div class="apst"><span class="stk">Copilot Studio</span><span class="stk">Teams</span><span class="stk">SQL Presets</span><span class="stk">Starburst</span></div></div>
+      <div class="apc" data-c="ai sf"><div class="apt"><span class="apid">003</span><span class="aptier t3">Tier 3</span></div><h4 class="aptl">SONA Connection to ADA</h4><p class="apsu">Integration design connecting ADA to SONA for downstream case note generation and analyst handoff via Salesforce.</p><div class="apst"><span class="stk">Salesforce</span><span class="stk">Copilot Studio</span><span class="stk">AI Integration</span></div></div>
+      <div class="apc" data-c="ai py pp"><div class="apt"><span class="apid">004</span><span class="aptier t3">Tier 3</span></div><h4 class="aptl">SONA Copilot Mailer / KB Q&A</h4><p class="apsu">Python mailer detecting compensation triggers in email, querying the approved knowledge base and generating governed responses.</p><div class="apst"><span class="stk">Python</span><span class="stk">Azure OpenAI</span><span class="stk">SharePoint KB</span></div></div>
+      <div class="apc" data-c="py"><div class="apt"><span class="apid">005</span><span class="aptier t1">Tier 1</span></div><h4 class="aptl">SIP Docs 2026 Automation</h4><p class="apsu">Batch Python pipeline generating SIP documents for all roles and countries from a master Excel workbook using modular Word templates.</p><div class="apst"><span class="stk">Python</span><span class="stk">python-docx</span><span class="stk">Pandas</span><span class="stk">Excel</span></div></div>
+      <div class="apc" data-c="py"><div class="apt"><span class="apid">006</span><span class="aptier t3">Tier 3</span></div><h4 class="aptl">SIP Docs Quarter Changes Automation</h4><p class="apsu">Quarter-change variant using a config flag to switch workbook sources without modifying core generation logic.</p><div class="apst"><span class="stk">Python</span><span class="stk">python-docx</span><span class="stk">Config Pattern</span></div></div>
+      <div class="apc" data-c="bi pp py"><div class="apt"><span class="apid">007</span><span class="aptier t1">Tier 1</span></div><h4 class="aptl">Quota Refinement Tool</h4><p class="apsu">Power BI-embedded Power Apps form for quota adjustment submissions with live DAX recalculation via SharePoint writeback.</p><div class="apst"><span class="stk">Power BI</span><span class="stk">Power Apps</span><span class="stk">DAX</span><span class="stk">SharePoint</span><span class="stk">Starburst</span></div></div>
+      <div class="apc" data-c="bi pp"><div class="apt"><span class="apid">008</span><span class="aptier t2">Tier 2</span></div><h4 class="aptl">Power BI + Power Apps Writeback Pattern</h4><p class="apsu">Reusable architecture for embedding business input forms in Power BI with governed SharePoint persistence and downstream sync.</p><div class="apst"><span class="stk">Power BI</span><span class="stk">Power Apps</span><span class="stk">Power Automate</span><span class="stk">SharePoint</span></div></div>
+      <div class="apc" data-c="bi sf"><div class="apt"><span class="apid">009</span><span class="aptier t1">Tier 1</span></div><h4 class="aptl">Compensation Ticket Tracker Dashboard</h4><p class="apsu">Power BI dashboard for tracking compensation disputes — open cases, aging, case mix and workload in real time.</p><div class="apst"><span class="stk">Power BI</span><span class="stk">DAX</span><span class="stk">Data Modeling</span></div></div>
+      <div class="apc" data-c="py dv"><div class="apt"><span class="apid">010</span><span class="aptier t2">Tier 2</span></div><h4 class="aptl">Prorated Payout Calculator / Payout Engine</h4><p class="apsu">Python engine validating prorated payouts using attainment, payout curve lookup, OTI and active-day proration.</p><div class="apst"><span class="stk">Python</span><span class="stk">SQL</span><span class="stk">Pandas</span><span class="stk">Payout Curves</span></div></div>
+      <div class="apc" data-c="py dv"><div class="apt"><span class="apid">011</span><span class="aptier t1">Tier 1</span></div><h4 class="aptl">Adjustments Mismatch Detection Job</h4><p class="apsu">SQL + Python validation flagging manual adjustments not correctly reflected in downstream actuals before payout runs.</p><div class="apst"><span class="stk">SQL</span><span class="stk">Python</span><span class="stk">Pandas</span><span class="stk">Starburst</span></div></div>
+      <div class="apc" data-c="py dv"><div class="apt"><span class="apid">012</span><span class="aptier t3">Tier 3</span></div><h4 class="aptl">Manual Adjustments Tracker Comparison</h4><p class="apsu">Multi-sheet Excel automation reading adjustment trackers with varying column structures, normalizing and comparing against actuals.</p><div class="apst"><span class="stk">Python</span><span class="stk">Pandas</span><span class="stk">Excel</span></div></div>
+      <div class="apc" data-c="py pp"><div class="apt"><span class="apid">013</span><span class="aptier t2">Tier 2</span></div><h4 class="aptl">SharePoint Excel Ingestion via Microsoft Graph</h4><p class="apsu">Python + MSAL pipeline authenticating, locating and downloading Excel files from SharePoint without OneDrive sync dependency.</p><div class="apst"><span class="stk">Python</span><span class="stk">MSAL</span><span class="stk">Graph API</span><span class="stk">OAuth2</span></div></div>
+      <div class="apc" data-c="py bi"><div class="apt"><span class="apid">014</span><span class="aptier t2">Tier 2</span></div><h4 class="aptl">Power BI Dataset Refresh Automation</h4><p class="apsu">Python + MSAL script triggering scheduled dataset refreshes via Power BI REST API and service principal — no manual clicks.</p><div class="apst"><span class="stk">Python</span><span class="stk">MSAL</span><span class="stk">Power BI API</span><span class="stk">Service Principal</span></div></div>
+      <div class="apc" data-c="dv bi"><div class="apt"><span class="apid">015</span><span class="aptier t2">Tier 2</span></div><h4 class="aptl">Compensation Data Model & Payout Curves Standardization</h4><p class="apsu">Standardized compensation data model: role buckets, component names, curve keys, OTI structures and payout table format.</p><div class="apst"><span class="stk">SQL</span><span class="stk">Python</span><span class="stk">Data Modeling</span></div></div>
+      <div class="apc" data-c="ai"><div class="apt"><span class="apid">016</span><span class="aptier t3">Tier 3</span></div><h4 class="aptl">Internal AI Operating Model Presentations</h4><p class="apsu">Executive documentation of SONA operating modes with governance design, data sources, security and business flow.</p><div class="apst"><span class="stk">Strategic Design</span><span class="stk">AI Governance</span><span class="stk">Executive Comms</span></div></div>
+      <div class="apc" data-c="sf"><div class="apt"><span class="apid">017</span><span class="aptier t3">Tier 3</span></div><h4 class="aptl">Salesforce Email-to-Case / Compensation Intake Design</h4><p class="apsu">Process design routing email compensation requests into Salesforce cases with record type, queue assignment and SONA trigger.</p><div class="apst"><span class="stk">Salesforce</span><span class="stk">Email-to-Case</span><span class="stk">Case Routing</span></div></div>
+      <div class="apc" data-c="bi dv"><div class="apt"><span class="apid">018</span><span class="aptier t2">Tier 2</span></div><h4 class="aptl">Power BI DirectQuery Compensation Reporting Pattern</h4><p class="apsu">DirectQuery architecture connecting Power BI to Starburst for live compensation reporting with DAX quota, attainment and adjustment deltas.</p><div class="apst"><span class="stk">Power BI</span><span class="stk">Starburst</span><span class="stk">DirectQuery</span><span class="stk">DAX</span></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sh r"><span class="sn">05</span><h2 class="st">Contact</h2><div class="sl"></div></div>
+    <div class="ctw">
+      <p class="cti r">Open to conversations about automation, analytics, AI systems or roles that push this work further. Reach out directly — I respond within 24 hours.</p>
+      <div class="cll r">
+        <a href="mailto:dvega@decus-studio.com" class="cl"><div class="clleft"><span class="clp">Email</span><span class="cln">dvega@decus-studio.com</span></div><span class="cla">↗</span></a>
+        <a href="https://linkedin.com/in/ddvs26" target="_blank" class="cl"><div class="clleft"><span class="clp">LinkedIn</span><span class="cln">linkedin.com/in/ddvs26</span></div><span class="cla">↗</span></a>
+        <a href="Daniel_Vega_CV.pdf" target="_blank" class="cl"><div class="clleft"><span class="clp">Resume</span><span class="cln">Download CV — PDF</span></div><span class="cla">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <svg width="20" height="20" viewBox="0 0 40 40" fill="none"><path d="M6 6L6 34L20 34C30 34 36 28 36 20C36 12 30 6 20 6Z" fill="#F6F4F1" fill-opacity=".04" stroke="#4A5A66" stroke-width="1.5"/><path d="M15 20L22 13.5L24.5 20L22 26.5Z" fill="#8FA89B"/><path d="M22 13.5L29 20L22 26.5L24.5 20Z" fill="#8FA89B" fill-opacity=".4"/></svg>
+    <span class="fcp">© 2025 Daniel Vega Soto</span>
+  </footer>
+
+  <script>
+    const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+    (function t(){cur.style.left=mx+'px';cur.style.top=my+'px';rx+=(mx-rx)*.15;ry+=(my-ry)*.15;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(t);})();
+    document.querySelectorAll('a,button,.fpc,.apc').forEach(el=>{el.addEventListener('mouseenter',()=>document.body.classList.add('ch'));el.addEventListener('mouseleave',()=>document.body.classList.remove('ch'));});
+    const nav=document.getElementById('nav');
+    window.addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>50));
+    const ro=new IntersectionObserver(e=>{e.forEach((en,i)=>{if(en.isIntersecting){setTimeout(()=>en.target.classList.add('v'),i*55);ro.unobserve(en.target);}});},{threshold:.07});
+    document.querySelectorAll('.r').forEach(el=>ro.observe(el));
+    function xp(c){const w=c.classList.contains('open');document.querySelectorAll('.fpc').forEach(x=>{x.classList.remove('open');x.querySelector('.fptg').textContent='[+] Expand';});if(!w){c.classList.add('open');c.querySelector('.fptg').textContent='[−] Collapse';}}
+    document.querySelectorAll('.fb2').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.fb2').forEach(x=>x.classList.remove('act'));b.classList.add('act');const f=b.dataset.f;document.querySelectorAll('.apc').forEach(c=>{c.style.display=(f==='all'||c.dataset.c.includes(f))?'':'none';});});});
+  </script>
+</body>
+</html>
